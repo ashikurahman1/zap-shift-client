@@ -45,6 +45,34 @@ const UsersManagement = () => {
       }
     });
   };
+  const handleMakeRider = user => {
+    const roleInfo = { role: 'rider' };
+
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!',
+    }).then(result => {
+      if (result.isConfirmed) {
+        axiosSecure.patch(`/users/${user._id}/role`, roleInfo).then(res => {
+          if (res.data.modifiedCount) {
+            refetch();
+            Swal.fire({
+              position: 'top-end',
+              icon: 'success',
+              title: `${user.displayName} marked as an rider `,
+              showConfirmButton: false,
+              timer: 2000,
+            });
+          }
+        });
+      }
+    });
+  };
   const handleRemoveAdmin = user => {
     const roleInfo = { role: 'user' };
     axiosSecure.patch(`/users/${user._id}/role`, roleInfo).then(res => {
@@ -133,15 +161,23 @@ const UsersManagement = () => {
                           onClick={() => handleRemoveAdmin(user)}
                           className="btn bg-red-500"
                         >
-                          <FiShieldOff></FiShieldOff>
+                          Remove Admin
                         </button>
                       ) : (
-                        <button
-                          onClick={() => handleMakeUser(user)}
-                          className="btn bg-green-500"
-                        >
-                          <FaUserShield></FaUserShield>
-                        </button>
+                        <>
+                          <button
+                            onClick={() => handleMakeUser(user)}
+                            className="btn bg-green-500"
+                          >
+                            Make Admin
+                          </button>
+                          <button
+                            onClick={() => handleMakeRider(user)}
+                            className="btn bg-green-500"
+                          >
+                            Make Rider
+                          </button>
+                        </>
                       )}
                     </div>
                   </td>

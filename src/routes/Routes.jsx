@@ -20,6 +20,10 @@ import UsersManagement from '../pages/Dashboard/UsersManagement/UsersManagement'
 import AdminRoute from './AdminRoute';
 import AssignRiders from '../pages/Dashboard/AssignRiders/AssignRiders';
 import SendParcel from '../pages/sendParcel/SendParcel';
+import AssignedDeliveries from '../pages/Dashboard/AssignedDeliveries/AssignedDeliveries';
+import RiderRoute from './RiderRoute';
+import CompletedDeliveries from '../pages/Dashboard/Completed Deliveries/CompletedDeliveries';
+import ParcelTrack from '../pages/ParcelTrack/ParcelTrack';
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -56,6 +60,10 @@ export const router = createBrowserRouter([
         ),
         loader: () => fetch('/warehouses.json').then(res => res.json()),
       },
+      {
+        path: 'parcel-track/:trackingId',
+        Component: ParcelTrack,
+      },
     ],
   },
   {
@@ -86,6 +94,24 @@ export const router = createBrowserRouter([
         path: 'payment-history',
         Component: PaymentHistory,
       },
+      // riders only routes
+      {
+        path: 'assigned-deliveries',
+        element: (
+          <RiderRoute>
+            <AssignedDeliveries />,
+          </RiderRoute>
+        ),
+      },
+      {
+        path: 'completed-deliveries',
+        element: (
+          <RiderRoute>
+            <CompletedDeliveries />,
+          </RiderRoute>
+        ),
+      },
+      // admin only rout es
       {
         path: 'approve-riders',
         element: (

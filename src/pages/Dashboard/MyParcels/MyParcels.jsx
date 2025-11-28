@@ -6,6 +6,7 @@ import { MdEdit } from 'react-icons/md';
 import { FaMagnifyingGlass } from 'react-icons/fa6';
 import { FaTrash } from 'react-icons/fa6';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router';
 // import { Link } from 'react-router';
 const MyParcels = () => {
   const { user } = useAuth();
@@ -53,6 +54,7 @@ const MyParcels = () => {
       parcelId: parcel._id,
       senderEmail: parcel.email,
       parcelName: parcel.parcelName,
+      trackingId: parcel.trackingId,
     };
     const res = await axiosSecure.post('/create-checkout-session', paymentInfo);
     console.log(res.data.url);
@@ -101,7 +103,11 @@ const MyParcels = () => {
                     )}
                   </td>
                   <td>{parcel.deliveryStatus}</td>
-                  <td>{parcel.trackingId}</td>
+                  <td>
+                    <Link to={`/parcel-track/${parcel.trackingId}`}>
+                      {parcel.trackingId}
+                    </Link>
+                  </td>
                   <td className="space-x-3">
                     <button className="btn btn-square hover:btn-primary">
                       <MdEdit></MdEdit>

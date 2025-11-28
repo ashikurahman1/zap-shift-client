@@ -1,10 +1,10 @@
 import React from 'react';
 import Logo from '../components/Logo/Logo';
 import { Link, NavLink, Outlet } from 'react-router';
-import { FaMotorcycle, FaRegCreditCard } from 'react-icons/fa';
+import { FaMotorcycle, FaRegCreditCard, FaTasks } from 'react-icons/fa';
 import { RiEBikeFill } from 'react-icons/ri';
 import useRole from '../hooks/useRole';
-
+import { SiGoogletasks } from 'react-icons/si';
 const DashboardLayout = () => {
   const { role, isLoading } = useRole();
   if (isLoading) return <p>Loading...</p>;
@@ -135,6 +135,31 @@ const DashboardLayout = () => {
                   >
                     <FaMotorcycle />
                     Users Management{' '}
+                  </NavLink>
+                </li>
+              </>
+            )}
+
+            {role.role && role.role === 'rider' && (
+              <>
+                <li>
+                  <NavLink
+                    to={'/dashboard/assigned-deliveries'}
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Assigned Deliveries"
+                  >
+                    <FaTasks />
+                    Assigned Deliveries{' '}
+                  </NavLink>
+                </li>
+                <li>
+                  <NavLink
+                    to={'/dashboard/completed-deliveries'}
+                    className="is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Completed Deliveries"
+                  >
+                    <SiGoogletasks />
+                    Completed Deliveries{' '}
                   </NavLink>
                 </li>
               </>

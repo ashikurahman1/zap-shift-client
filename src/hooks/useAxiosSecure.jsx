@@ -5,9 +5,8 @@ import useAuth from './useAuth';
 import { useNavigate } from 'react-router';
 
 const axiosSecure = axios.create({
-  // baseURL: 'http://localhost:3000',
-  baseURL:
-    'https://zap-shift-server-34frz6co4-ashikur-rahmans-projects-a2e93b96.vercel.app/',
+  baseURL: 'http://localhost:3000',
+  // baseURL: 'https://zap-shift-server-34frz6co4-ashikur-rahmans-projects-a2e93b96.vercel.app/',
 });
 const useAxiosSecure = () => {
   const navigate = useNavigate();

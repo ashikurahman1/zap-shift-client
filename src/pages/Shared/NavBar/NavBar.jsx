@@ -15,18 +15,12 @@ const NavBar = () => {
         <NavLink to="/send-parcel">Send Parcel</NavLink>
       </li>
       <li>
-        <NavLink to="/coverage">Coverage</NavLink>
+        <NavLink to="/coverage">Coverage Areas</NavLink>
       </li>
-      <li>
-        <NavLink to="">About Us</NavLink>
-      </li>
-      <li>
-        <NavLink to="">Pricing</NavLink>
-      </li>
+
       <li>
         <NavLink to="/rider">Be a Rider</NavLink>
       </li>
-
       {user && (
         <>
           <li>
@@ -34,6 +28,9 @@ const NavBar = () => {
           </li>
         </>
       )}
+      <li>
+        <NavLink to="">About Us</NavLink>
+      </li>
     </>
   );
 

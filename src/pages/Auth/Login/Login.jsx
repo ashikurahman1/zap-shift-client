@@ -19,6 +19,7 @@ const Login = () => {
     signInUser(data.email, data.password)
       .then(result => {
         console.log(result, 'Login Success');
+        navigate(from, { replace: true });
       })
       .catch(error => {
         console.error(error);
